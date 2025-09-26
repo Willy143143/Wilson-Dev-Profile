@@ -1,0 +1,687 @@
+
+
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wilson - Personal Dashboard</title>
+    <style>
+        :root {
+            --primary: #1A2E40; /* Darker blue for header */
+            --secondary: #1ABC9C;
+            --accent: #E67E22;
+            --bg: #ECF0F1;
+            --text: #333;
+            --light: #FFF;
+            --footer-bg: linear-gradient(135deg, #87CEEB, #2E8B57); /* Skyblue to dark green */
+            --form-bg: #F8F9FA;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-areas: 
+                "header header"
+                "profile skills"
+                "activity social"
+                "faq contact"
+                "subscribe feedback";
+            gap: 20px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex: 1;
+        }
+        
+        header {
+            grid-area: header;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background-color: var(--primary);
+            color: var(--light);
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+        
+        .datetime {
+            font-size: 1.1rem;
+        }
+        
+        .card {
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .profile {
+            grid-area: profile;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .skills {
+            grid-area: skills;
+        }
+        
+        .activity {
+            grid-area: activity;
+        }
+        
+        .social {
+            grid-area: social;
+        }
+        
+        .faq {
+            grid-area: faq;
+        }
+        
+        .contact {
+            grid-area: contact;
+        }
+        
+        .subscribe {
+            grid-area: subscribe;
+        }
+        
+        .feedback {
+            grid-area: feedback;
+        }
+        
+        .photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background-color: #DDD;
+            margin-bottom: 20px;
+            overflow: hidden;
+            border: 5px solid var(--secondary);
+        }
+        
+        .photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .profile-info {
+            text-align: center;
+        }
+        
+        .profile-info h2 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .profile-info p {
+            margin-bottom: 5px;
+        }
+        
+        .skills h3, .activity h3, .social h3, 
+        .faq h3, .contact h3, .subscribe h3, 
+        .feedback h3 {
+            margin-bottom: 20px;
+            color: var(--primary);
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 5px;
+        }
+        
+        .skill-item {
+            margin-bottom: 15px;
+        }
+        
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .skill-bar {
+            height: 20px;
+            background-color: #EEE;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 1s ease-in-out;
+        }
+        
+        .html { background-color: #E44D26; width: 85%; }
+        .css { background-color: #264DE4; width: 80%; }
+        .javascript { background-color: #F0DB4F; width: 45%; }
+        .python { background-color: #3776AB; width: 70%; }
+        
+        .activity-item {
+            display: flex;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #DDD;
+        }
+        
+        .activity-icon {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            background-color: var(--bg);
+            border-radius: 8px;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--primary);
+        }
+        
+        footer {
+            background: var(--footer-bg);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: auto;
+        }
+        
+        .social-media {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+        }
+        
+        .social-icon {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .social-handle {
+            font-size: 0.9rem;
+        }
+        
+        /* FAQ Styles */
+        .faq-item {
+            margin-bottom: 15px;
+            border-bottom: 1px solid #EEE;
+            padding-bottom: 15px;
+        }
+        
+        .faq-question {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 5px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-answer {
+            display: none;
+            padding: 10px;
+            background-color: var(--bg);
+            border-radius: 5px;
+            margin-top: 5px;
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #DDD;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .btn {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #16A085;
+        }
+        
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+        
+        /* Subscription Form */
+        .subscribe-form {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .subscribe-form input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #DDD;
+            border-radius: 5px;
+        }
+        
+        /* Feedback Rating */
+        .rating {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .rating input {
+            display: none;
+        }
+        
+        .rating label {
+            font-size: 1.5rem;
+            color: #DDD;
+            cursor: pointer;
+        }
+        
+        .rating input:checked ~ label {
+            color: #FFD700;
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+                grid-template-areas: 
+                    "header"
+                    "profile"
+                    "skills"
+                    "activity"
+                    "social"
+                    "faq"
+                    "contact"
+                    "subscribe"
+                    "feedback";
+            }
+            
+            .social-media {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .subscribe-form {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .social-media {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <header>
+            <div class="logo">WILSON</div>
+            <div class="datetime" id="datetime">Loading...</div>
+        </header>
+        
+        <div class="card profile">
+            <div class="photo">
+                <!-- Replace with your actual photo -->
+                <img src="IMG_20220305_091636.jpg" width="200px" alt="Profile Photo">
+            </div>
+            <div class="profile-info">
+                <h2>Wilson Developer</h2>
+                <p>Student Developer</p>
+                <p>📍 RONRO University Kyanja Mubedhe Zone, Near Succes FM</p>
+                <p>Right from:
+                    Kitintale, Old Portbell Road, Kampala
+                </p>
+            </div>
+        </div>
+        
+        <div class="card skills">
+            <h3>Skills Progress</h3>
+            <div class="skill-item">
+                <div class="skill-name">
+                    <span>HTML</span>
+                    <span>80%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress html"></div>
+                </div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-name">
+                    <span>CSS</span>
+                    <span>70%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress css"></div>
+                </div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-name">
+                    <span>JavaScript</span>
+                    <span>25%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress javascript"></div>
+                </div>
+            </div>
+            <div class="skill-item">
+                <div class="skill-name">
+                    <span>Python</span>
+                    <span>70%</span>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-progress python"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card activity">
+            <h3>Recent Activity</h3>
+            <div class="activity-item">
+                <div class="activity-icon"><i class="fas fa-book"></i></div>
+                <div>
+                    <strong>Learning:</strong> JavaScript Fundamentals<br>
+                    <small>Currently studying</small>
+                </div>
+            </div>
+            <div class="activity-item">
+                <div class="activity-icon"><i class="fas fa-laptop-code"></i></div>
+                <div>
+                    <strong>Working On:</strong> Personal Projects<br>
+                    <small>Building portfolio</small>
+                </div>
+            </div>
+            <div class="activity-item">
+                <div class="activity-icon"><i class="fas fa-graduation-cap"></i></div>
+                <div>
+                    <strong>Education:</strong> Web Development Course<br>
+                    <small>In progress</small>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card social">
+            <h3>Social Media</h3>
+            <div class="social-media">
+                <div class="social-item">
+                    <div class="social-icon"><i class="fas fa-envelope"></i></div>
+                    <div class="social-handle">your.email@example.com</div>
+                </div>
+                <div class="social-item">
+                    <div class="social-icon"><i class="fab fa-youtube"></i></div>
+                    <div class="social-handle">youtube.com/yourchannel</div>
+                </div>
+                <div class="social-item">
+                    <div class="social-icon"><i class="fab fa-tiktok"></i></div>
+                    <div class="social-handle">@yourtiktok</div>
+                </div>
+                <div class="social-item">
+                    <div class="social-icon"><i class="fab fa-facebook"></i></div>
+                    <div class="social-handle">facebook.com/yourprofile</div>
+                </div>
+                <div class="social-item">
+                    <div class="social-icon"><i class="fab fa-whatsapp"></i></div>
+                    <div class="social-handle">+1234567890</div>
+                </div>
+                <div class="social-item">
+                    <div class="social-icon"><i class="fas fa-phone"></i></div>
+                    <div class="social-handle">+1234567890</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card faq">
+            <h3>Frequently Asked Questions</h3>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What services do you offer?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>I currently offer web development services including frontend development, responsive design, and basic backend integration as I continue to learn and expand my skills.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>How can I contact you?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>You can reach me through any of the social media channels listed above or by filling out the contact form on this dashboard.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What are your rates?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>As a student developer, my rates are very competitive. Please contact me directly to discuss your project requirements and I'll provide a customized quote.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card contact">
+            <h3>Contact Me</h3>
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="service">Service Needed</label>
+                    <select id="service" name="service">
+                        <option value="web-development">Web Development</option>
+                        <option value="consultation">Consultation</option>
+                        <option value="collaboration">Collaboration</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-block">Send Message</button>
+            </form>
+        </div>
+        
+        <div class="card subscribe">
+            <h3>Subscribe to My Newsletter</h3>
+            <p>Stay updated with my learning journey, projects, and services.</p>
+            <form class="subscribe-form" id="subscribeForm">
+                <input type="email" placeholder="Your email address" required>
+                <button type="submit" class="btn">Subscribe</button>
+            </form>
+        </div>
+        
+        <div class="card feedback">
+            <h3>Feedback</h3>
+            <p>I'd love to hear your thoughts about my work or this dashboard.</p>
+            <form id="feedbackForm">
+                <div class="form-group">
+                    <label>Rating</label>
+                    <div class="rating">
+                        <input type="radio" id="star5" name="rating" value="5">
+                        <label for="star5"><i class="fas fa-star"></i></label>
+                        <input type="radio" id="star4" name="rating" value="4">
+                        <label for="star4"><i class="fas fa-star"></i></label>
+                        <input type="radio" id="star3" name="rating" value="3">
+                        <label for="star3"><i class="fas fa-star"></i></label>
+                        <input type="radio" id="star2" name="rating" value="2">
+                        <label for="star2"><i class="fas fa-star"></i></label>
+                        <input type="radio" id="star1" name="rating" value="1">
+                        <label for="star1"><i class="fas fa-star"></i></label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="feedback">Your Feedback</label>
+                    <textarea id="feedback" name="feedback" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-block">Submit Feedback</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2025 @ Wilson Design. All Rights Reserved.
+    </footer>
+
+    <script>
+        // Update date and time
+        function updateDateTime() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            };
+            document.getElementById('datetime').textContent = now.toLocaleDateString('en-US', options);
+        }
+        
+        // Animate skill bars on page load
+        function animateSkills() {
+            const skills = document.querySelectorAll('.skill-progress');
+            skills.forEach(skill => {
+                const width = skill.style.width;
+                skill.style.width = '0';
+                setTimeout(() => {
+                    skill.style.width = width;
+                }, 100);
+            });
+        }
+        
+        // FAQ toggle functionality
+        function setupFAQ() {
+            const questions = document.querySelectorAll('.faq-question');
+            questions.forEach(question => {
+                question.addEventListener('click', () => {
+                    const answer = question.nextElementSibling;
+                    const icon = question.querySelector('i');
+                    
+                    if (answer.style.display === 'block') {
+                        answer.style.display = 'none';
+                        icon.classList.remove('fa-chevron-up');
+                        icon.classList.add('fa-chevron-down');
+                    } else {
+                        answer.style.display = 'block';
+                        icon.classList.remove('fa-chevron-down');
+                        icon.classList.add('fa-chevron-up');
+                    }
+                });
+            });
+        }
+        
+        // Form submission handlers
+        function setupForms() {
+            // Contact form
+            document.getElementById('contactForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Thank you for your message! I will get back to you soon.');
+                this.reset();
+            });
+            
+            // Subscription form
+            document.getElementById('subscribeForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Thank you for subscribing to my newsletter!');
+                this.reset();
+            });
+            
+            // Feedback form
+            document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Thank you for your valuable feedback!');
+                this.reset();
+            });
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateDateTime();
+            setInterval(updateDateTime, 60000); // Update every minute
+            animateSkills();
+            setupFAQ();
+            setupForms();
+        });
+    </script>
+</body>
+</html
